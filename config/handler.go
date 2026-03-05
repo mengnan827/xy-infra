@@ -22,6 +22,14 @@ type HandlerValue struct {
 	values  map[string]any
 }
 
+func newHandlerValue(opts options) Handler {
+	return &HandlerValue{
+		options: opts,
+		values:  make(map[string]any),
+		lock:    sync.Mutex{},
+	}
+}
+
 // 深拷贝 Map
 func cloneMap(src map[string]any) (map[string]any, error) {
 	// https://gist.github.com/soroushjp/0ec92102641ddfc3ad5515ca76405f4d
